@@ -204,6 +204,12 @@ textarea.control { height: auto; min-height: 72px; padding: 8px 12px; }
 .point-hero { text-align: center; padding: 10px 0 2px; }
 .point-hero b { display: block; font-size: 26px; font-weight: 750; line-height: 1.25; color: #2f261f; }
 .point-hero span { color: var(--sub); font-size: 12px; }
+.point-sum { display: grid; grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr)); align-items: center; text-align: center; padding: 10px 0 8px; }
+.point-sum > div { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.point-sum > div:nth-child(2) { border-left: 1px solid var(--line); }
+.point-sum b { color: #2f261f; font-size: 22px; line-height: 1.25; white-space: nowrap; }
+.point-sum > div:first-child b { font-size: 26px; }
+.point-sum span { color: var(--sub); font-size: 12px; white-space: nowrap; }
 .point-plus { color: #c45c24; font-weight: 650; }
 .point-minus { color: #8a7568; font-weight: 650; }
 .stepper { display: inline-flex; align-items: center; gap: 6px; }

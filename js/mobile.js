@@ -1041,7 +1041,7 @@
   }
   function viewPoints() {
     const n = pointSum();
-    return frame({ title: "我的积分", back: "/mine", body: `<div class="card"><div class="point-hero"><b>${n.balance}</b><span>当前积分</span></div><div class="stats cols3"><div><b>${n.earned}</b><span>累计获得</span></div><div><b>${n.used}</b><span>已使用</span></div><div><b>${n.month}</b><span>本月获得</span></div></div><p class="note">积分不能提现，和绩效、钱包分开记。</p></div><div class="card"><div class="menu"><a href="#/points/log">积分明细<span>›</span></a><a href="#/points/earn">获取积分的途径<span>›</span></a></div></div>` });
+    return frame({ title: "我的积分", back: "/mine", body: `<div class="card"><div class="point-sum"><div><b>${n.balance}</b><span>当前积分</span></div><div><b>${n.earned}</b><span>累计获得</span></div><div><b>${n.used}</b><span>已使用</span></div><div><b>${n.month}</b><span>本月获得</span></div></div><p class="note">积分不能提现，和绩效、钱包分开记。</p></div><div class="card"><div class="menu"><a href="#/points/log">积分明细<span>›</span></a><a href="#/points/earn">获取积分的途径<span>›</span></a></div></div>` });
   }
   function viewPointLog() {
     const tab = S.pointTab === "获得" || S.pointTab === "使用" ? S.pointTab : "全部";
