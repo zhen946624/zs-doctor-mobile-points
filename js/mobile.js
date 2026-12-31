@@ -709,7 +709,7 @@
     const who = S.patients.find((p) => p.id === (S.followWho || S.consultId)) || patient();
     const day = "2026-12-" + String(S.followDay).padStart(2, "0") + (S.followDay === 7 ? "（今天）" : "");
     const options = S.patients.map((p) => `<option value="${p.id}" ${p.id === who.id ? "selected" : ""}>${esc(p.name)}</option>`).join("");
-    return frame({ title: "添加随访计划", back: "/follow", body: `<div class="card">${kv([["日期", day]])}<label class="sub">随访对象</label><select class="control" id="follow-who" style="margin:6px 0 10px">${options}</select><label class="sub">随访内容</label><textarea class="control" id="follow-text" placeholder="例如：询问饭后胀是否减轻" style="min-height:88px">${esc(S.followPlanText || "")}</textarea><div class="kv"><span>系统自动发送随访</span><button class="switch${S.followAuto ? " on" : ""}" data-act="toggle-follow-auto-page" aria-label="系统自动发送随访"></button></div></div>`, foot: `<div class="dock"><button class="btn btn-primary btn-block" data-act="follow-plan-save">添加</button></div>` });
+    return frame({ title: "添加随访计划", back: "/follow", body: `<div class="card"><button class="cell" data-act="open-follow-date"><span>日期</span><b>${day}</b></button><label class="sub">随访对象</label><select class="control" id="follow-who" style="margin:6px 0 10px">${options}</select><label class="sub">随访内容</label><textarea class="control" id="follow-text" placeholder="例如：询问饭后胀是否减轻" style="min-height:88px">${esc(S.followPlanText || "")}</textarea><div class="kv"><span>系统自动发送随访</span><button class="switch${S.followAuto ? " on" : ""}" data-act="toggle-follow-auto-page" aria-label="系统自动发送随访"></button></div></div>`, foot: `<div class="dock"><button class="btn btn-primary btn-block" data-act="follow-plan-save">添加</button></div>` });
   }
   function viewTags() {
     return frame({ title: "标签", back: "/patient", body: `<div class="card"><div class="between"><b>标签</b><button class="btn btn-text" data-act="ask-tag">新建</button></div><div class="row">${S.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>${S.patients.map((p) => `<div class="cell"><b style="width:72px">${esc(p.name)}</b><div class="row">${S.tags.slice(0, 4).map((t) => `<button class="chip${p.tags.includes(t) ? " on" : ""}" data-act="toggle-tag" data-id="${p.id}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`).join("")}</div><div class="card"><div class="between"><b>分组</b><button class="btn btn-text" data-act="ask-group">添加</button></div>${S.groups.map((g) => `<a class="cell" href="#/patient/group/${encodeURIComponent(g)}"><span style="flex:1"><b>${esc(g)}</b></span><span class="sub">${(S.groupMembers[g] || []).length} 人</span></a>`).join("")}</div>` });
@@ -2231,6 +2231,20 @@
     if (act === "toggle-tag") { const p = patient(id); const t = raw.dataset.tag; p.tags = p.tags.includes(t) ? p.tags.filter((x) => x !== t) : p.tags.concat(t); render(); return; }
     if (act === "follow-day") { S.followDay = Number(raw.dataset.d); render(); return; }
     if (act === "open-follow-plan") { go("/follow/add"); return; }
+    if (act === "open-follow-date") {
+      const dates = Array.from({ length: 14 }, (_, i) => { const d = i + 1; return "2026-12-" + String(d).padStart(2, "0") + (d === 7 ? "（今天）" : ""); });
+      const current = "2026-12-" + String(S.followDay).padStart(2, "0") + (S.followDay === 7 ? "（今天）" : "");
+      openModal("选择日期", picks(dates, current, "pick-follow-date"));
+      return;
+    }
+    if (act === "pick-follow-date") {
+      const value = raw.dataset.v || "";
+      const m = value.match(/2026-12-(\d{2})/);
+      if (m) S.followDay = Number(m[1]);
+      S.modal = null;
+      render();
+      return;
+    }
     if (act === "toggle-follow-auto") { S.followAuto = !S.followAuto; render(); return; }
     if (act === "follow-feel") { const note = document.getElementById("follow-note"); if (note) S.followNote = note.value.slice(0, 200); S.followFeel = raw.dataset.v || ""; render(); return; }
     if (act === "follow-photo") { S.followPhoto = true; toast("已选择舌苔照片"); return; }
