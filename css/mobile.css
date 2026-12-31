@@ -227,6 +227,7 @@ textarea.control { height: auto; min-height: 72px; padding: 8px 12px; }
 .follow-add-card label.sub + .control { margin-top: 6px !important; }
 .follow-add-card textarea.control { margin-bottom: 2px; }
 .follow-add-card .kv { padding: 12px 0 4px; border-bottom: 0; }
+.follow-add-card #follow-who { appearance: none; -webkit-appearance: none; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%238a7568' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: calc(100% - 16px) center; background-size: 14px; padding-right: 40px !important; }
 .point-sum { display: grid; grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr)); align-items: center; text-align: center; padding: 10px 0 8px; }
 .point-sum > div { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .point-sum > div:nth-child(2) { border-left: 1px solid var(--line); }
