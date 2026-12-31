@@ -855,8 +855,8 @@
   }
   function viewCases() {
     const list = S.cases.map((c) => `<a class="cell" href="#/case/${c.id}"><span style="flex:1"><b>${esc(c.name)}</b><span class="sub" style="display:block">${esc(c.patient)} · ${esc(c.symptom)}</span></span></a>`).join("") || `<div class="empty hint">还没有医案</div>`;
-    const toolbar = `<div class="case-toolbar"><span class="sub">共 ${S.cases.length} 篇医案</span><a class="btn btn-primary" href="#/case/new">新建医案</a></div>`;
-    return frame({ title: "医案", back: S.returnTo.case || "/mine", body: `${toolbar}<div class="card">${list}</div>` });
+    const toolbar = `<div class="case-toolbar"><span class="sub">共 ${S.cases.length} 篇医案</span></div>`;
+    return frame({ title: "医案", back: S.returnTo.case || "/mine", body: `${toolbar}<div class="card">${list}</div>`, foot: `<div class="dock"><a class="btn btn-primary btn-block case-create" href="#/case/new">新建医案</a></div>` });
   }
   function viewCase(id) {
     const c = S.cases.find((x) => x.id === id);
