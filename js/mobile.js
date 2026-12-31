@@ -2027,8 +2027,8 @@
       S.rx.herbs.push({ name: item.name, dose: item.limit ? Math.min(6, item.limit) : 10, decoct: item.decoct || "" });
       S.rx.herbQ = ""; S.rx.signed = false; render(); return;
     }
-    if (act === "usage") { S.rx.usage = raw.dataset.v; render(); return; }
-    if (act === "decoct") { S.rx.decoct = raw.dataset.v; render(); return; }
+    if (act === "usage") { const scrollTop = document.querySelector(".screen") ? document.querySelector(".screen").scrollTop : 0; S.rx.usage = raw.dataset.v; render(); requestAnimationFrame(() => { const screen = document.querySelector(".screen"); if (screen) screen.scrollTop = scrollTop; }); return; }
+    if (act === "decoct") { const scrollTop = document.querySelector(".screen") ? document.querySelector(".screen").scrollTop : 0; S.rx.decoct = raw.dataset.v; render(); requestAnimationFrame(() => { const screen = document.querySelector(".screen"); if (screen) screen.scrollTop = scrollTop; }); return; }
     if (act === "clear-herbs") { openModal("清空处方", `<p>药材和医嘱会清掉，患者和辨病保留。</p>`, `<button class="btn btn-ghost" data-act="close">取消</button><button class="btn btn-primary" data-act="clear-yes">清空</button>`, "center"); return; }
     if (act === "clear-yes") { S.rx.herbs = []; S.rx.note = ""; S.modal = null; render(); return; }
     if (act === "open-fee") { const fees = optList("feeLadder", ["0", "50", "100", "200"]).map(Number); openModal("诊金", `<p class="sub">患者实际支付诊金：¥${Number(S.rx.fee) || 0}</p><div class="fee-grid">${fees.map((n) => `<button class="btn btn-ghost${Number(S.rx.fee) === n ? " on" : ""}" data-act="set-fee" data-n="${n}">${n ? "¥" + n : "免费"}</button>`).join("")}</div><div class="field" style="margin-top:8px"><input id="fee-custom" class="control" placeholder="自定义"/><button class="btn btn-primary" data-act="set-fee-custom">确定</button></div>`); return; }
