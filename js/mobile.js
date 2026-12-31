@@ -325,7 +325,7 @@
   }
   function tabbar(on) {
     const items = [["studio", "工作室"], ["consult", "咨询"], ["classic", "经典"], ["mine", "我的"]];
-    return `<nav class="tabbar">${items.map(([id, name]) => `<a class="${on === id ? "on" : ""}" href="#/${id}">${id === "consult" && waitCount() ? `<em class="badge">${waitCount()}</em>` : ""}<i>${tabSvg(id)}</i>${name}</a>`).join("")}</nav>`;
+    return `<nav class="tabbar">${items.map(([id, name]) => `<a class="${on === id ? "on" : ""}" data-tab="${id}" href="#/${id}">${id === "consult" && waitCount() ? `<em class="badge">${waitCount()}</em>` : ""}<i>${tabSvg(id)}</i>${name}</a>`).join("")}</nav>`;
   }
   function iosStatus() {
     return `<div class="island" aria-hidden="true"></div><div class="statusbar"><span class="ios-time">9:41</span><span class="ios-sys" aria-hidden="true"><svg viewBox="0 0 17 12" width="17" height="12"><rect x="0" y="7" width="3" height="5" rx=".6" fill="currentColor"/><rect x="4.6" y="4.6" width="3" height="7.4" rx=".6" fill="currentColor"/><rect x="9.2" y="2.4" width="3" height="9.6" rx=".6" fill="currentColor"/><rect x="13.8" y="0" width="3" height="12" rx=".6" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="12"><path d="M1 4.4C3.1 2.3 5.4 1.3 8 1.3s4.9 1 7 3.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.3 6.6c1.3-1.2 2.9-1.9 4.7-1.9s3.4.7 4.7 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5.6 8.7c.6-.6 1.5-.9 2.4-.9s1.8.3 2.4.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="10.7" r="1" fill="currentColor"/></svg><svg viewBox="0 0 27 13" width="25" height="12"><rect x=".6" y=".6" width="22" height="11.8" rx="2.6" fill="none" stroke="currentColor"/><rect x="2" y="2" width="16.5" height="9" rx="1.3" fill="currentColor"/><path d="M24.2 4.3v4.4c.9-.4 1.5-1.1 1.5-2.2s-.6-1.8-1.5-2.2z" fill="currentColor"/></svg></span></div>`;
@@ -1765,6 +1765,8 @@
   }
   if (window.ZSLoop) applyLoop(ZSLoop.read());
   document.body.addEventListener("click", (e) => {
+    const tabLink = e.target.closest("[data-tab]");
+    if (tabLink) { e.preventDefault(); go("/" + tabLink.dataset.tab); return; }
     const raw = e.target.closest("[data-act]");
     if (!raw) return;
     if (raw.dataset.act === "mask") { if (e.target.classList.contains("modal-mask")) { S.modal = null; render(); } return; }
