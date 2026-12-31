@@ -557,9 +557,9 @@
       const blob = c.name + (c.note || "") + c.herbs.map((h) => h[0]).join("");
       return !q || blob.includes(q);
     });
-    const chips = ["全部"].concat(S.formulaGroups).map((g) => `<button class="chip${filter === g ? " on" : ""}" data-act="common-filter" data-v="${esc(g)}">${esc(g)}</button>`).join("");
+    const chips = "";
     const cards = list.map((c) => `<div class="card common-card"><div class="between"><a href="#/rx/edit/${c.id}"><b>${esc(c.name)}</b></a><button class="btn btn-text" data-act="use-common" data-id="${c.id}">调用</button></div><a href="#/rx/edit/${c.id}"><p>${esc(c.herbs.map((h) => h[0] + " " + h[1] + "g").join("，"))}</p></a></div>`).join("") || `<div class="empty"><b>没有匹配的常用方</b></div>`;
-    return frame({ title: "管理常用方", back: "/rx", body: `<input class="control" data-bind="commonQ" data-render="1" placeholder="搜索方名、备注" value="${esc(S.commonQ)}"/><div class="chips">${chips}</div>${cards}`, foot: `<div class="dock stack"><button class="btn btn-ghost btn-block" data-act="save-common">把当前处方存为常用方</button><button class="btn btn-primary btn-block" data-act="common-new">添加常用方</button></div>` });
+    return frame({ title: "管理常用方", back: "/rx", body: `<input class="control" data-bind="commonQ" data-render="1" placeholder="搜索方名、备注" value="${esc(S.commonQ)}"/>${chips}${cards}`, foot: `<div class="dock stack"><button class="btn btn-ghost btn-block" data-act="save-common">把当前处方存为常用方</button><button class="btn btn-primary btn-block" data-act="common-new">添加常用方</button></div>` });
   }
   function syncCommonDraft() {
     if (!S.commonDraft) return;

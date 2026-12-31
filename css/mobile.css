@@ -199,6 +199,8 @@ textarea.control { height: auto; min-height: 72px; padding: 8px 12px; }
 .herb-dock .control { flex: 1; margin: 0; }
 .herb { display: flex; align-items: center; gap: 8px; background: #fffaf5; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; }
 .herb b { flex: 1; }
+.herb > .btn-text { flex: 1; min-width: 0; text-align: left; }
+.herb .icon-del { margin-left: auto; }
 .icon-del { flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #c45c24; display: inline-flex; align-items: center; justify-content: center; }
 .icon-del svg { width: 18px; height: 18px; display: block; }
 .stepper { display: inline-flex; align-items: center; gap: 6px; }
