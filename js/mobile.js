@@ -263,6 +263,12 @@
       if (!box || !selected) return;
       box.scrollTop = Math.max(0, selected.offsetTop - (box.clientHeight - selected.offsetHeight) / 2);
     });
+    if (S.modal.kind === "date-wheel") requestAnimationFrame(() => {
+      document.querySelectorAll(".wheel-col").forEach((col) => {
+        const selected = col.querySelector(".wheel-item.on");
+        if (selected) col.scrollTop = Math.max(0, selected.offsetTop - (col.clientHeight - selected.offsetHeight) / 2);
+      });
+    });
   }
   function picks(list, current, act) {
     return `<div class="picks">${list.map((n) => `<button class="pick${String(n) === String(current) ? " on" : ""}" data-act="${act}" data-v="${esc(String(n))}"><span>${esc(String(n))}</span>${String(n) === String(current) ? "<i>已选</i>" : ""}</button>`).join("")}</div>`;
@@ -730,6 +736,12 @@
     S.followPicker = { year: 2026, month: 12, day: S.followDay || 7 };
     S.modal = { title: "", body: followDatePickerBody(), footer: "", kind: "date-wheel" };
     render();
+    requestAnimationFrame(() => {
+      document.querySelectorAll(".wheel-col").forEach((col) => {
+        const selected = col.querySelector(".wheel-item.on");
+        if (selected) col.scrollTop = Math.max(0, selected.offsetTop - (col.clientHeight - selected.offsetHeight) / 2);
+      });
+    });
   }
   function viewTags() {
     return frame({ title: "标签", back: "/patient", body: `<div class="card"><div class="between"><b>标签</b><button class="btn btn-text" data-act="ask-tag">新建</button></div><div class="row">${S.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>${S.patients.map((p) => `<div class="cell"><b style="width:72px">${esc(p.name)}</b><div class="row">${S.tags.slice(0, 4).map((t) => `<button class="chip${p.tags.includes(t) ? " on" : ""}" data-act="toggle-tag" data-id="${p.id}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`).join("")}</div><div class="card"><div class="between"><b>分组</b><button class="btn btn-text" data-act="ask-group">添加</button></div>${S.groups.map((g) => `<a class="cell" href="#/patient/group/${encodeURIComponent(g)}"><span style="flex:1"><b>${esc(g)}</b></span><span class="sub">${(S.groupMembers[g] || []).length} 人</span></a>`).join("")}</div>` });
