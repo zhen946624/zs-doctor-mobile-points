@@ -1998,7 +1998,16 @@
       toast("已添加");
       return;
     }
-    if (act === "dose") { const i = Number(raw.dataset.i); const h = S.rx.herbs[i]; if (h) { h.dose = Math.max(1, h.dose + Number(raw.dataset.d)); S.rx.signed = false; } if (S.modal && S.herbGram === i) { openHerbGram(i); return; } render(); return; }
+    if (act === "dose") {
+      const i = Number(raw.dataset.i);
+      const h = S.rx.herbs[i];
+      const scrollTop = document.querySelector(".screen") ? document.querySelector(".screen").scrollTop : 0;
+      if (h) { h.dose = Math.max(1, h.dose + Number(raw.dataset.d)); S.rx.signed = false; }
+      if (S.modal && S.herbGram === i) { openHerbGram(i); return; }
+      render();
+      requestAnimationFrame(() => { const screen = document.querySelector(".screen"); if (screen) screen.scrollTop = scrollTop; });
+      return;
+    }
     if (act === "open-herb-gram") { openHerbGram(Number(raw.dataset.i)); return; }
     if (act === "herb-gram-save") { S.herbGram = null; S.modal = null; toast("已保存"); return; }
     if (act === "open-dose") { sheetDose(); return; }
