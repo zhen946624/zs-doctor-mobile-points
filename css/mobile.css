@@ -126,7 +126,7 @@ a { color: var(--brand-2); text-decoration: none; }
 .btn-ghost { border-color: #f0e0d0; color: var(--brand-2); background: #fff; }
 .btn-ghost.on { background: var(--soft); border-color: #f0c7a4; }
 .btn-text { background: transparent; color: var(--brand-2); height: auto; padding: 0; }
-.server-action { display: flex; width: max-content; margin: 12px auto 0; align-items: center; justify-content: center; }
+.server-action { display: flex; width: max-content; min-height: 36px; margin: 12px 0 0; align-items: center; justify-content: flex-start; text-align: left; }
 .btn-danger { background: #fff; color: var(--danger); border-color: #f3d0c8; }
 .btn-block { width: 100%; height: 44px; border-radius: 12px; font-size: 16px; }
 .tag { display: inline-flex; height: 20px; align-items: center; padding: 0 7px; border-radius: 999px; background: #f6f1ea; color: #8c6239; font-size: 11px; }

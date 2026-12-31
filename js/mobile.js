@@ -1059,8 +1059,8 @@
       const opened = [["text", "图文"], ["phone", "电话"], ["video", "视频"], ["face", "面对面开方"], ["photo", "拍方"], ["tcm", "中药"], ["west", "西药建议"], ["exam", "检查"], ["goods", "商品推荐"], ["report", "报告解读"], ["clone", "数字分身"]].filter(([k]) => (k === "clone" ? S.cloneOn !== false : biz[k] !== false)).map(([, n]) => n);
       body = `<p class="sub">已开通：${opened.join("、") || "暂无"}。</p><p class="note">问诊费用和接诊时长在工作室设置里调整。这里的开关以后台配置为准。</p>`;
     }
-    else if (S.serverTab === "话术") body = D.phrases.map((p, i) => phraseLine(p, i, "use-phrase")).join("") + `<button class="btn btn-ghost" data-act="add-phrase">加一条</button>`;
-    else body = S.plans.map((p) => `<div class="cell"><div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.items)}</div></div><button class="btn btn-text" data-act="plan-use" data-id="${p.id}">引用</button></div>`).join("") + `<button class="btn btn-ghost" data-act="plan-new">新建方案</button>`;
+    else if (S.serverTab === "话术") body = D.phrases.map((p, i) => phraseLine(p, i, "use-phrase")).join("") + `<button class="btn btn-ghost server-action" data-act="add-phrase">加一条</button>`;
+    else body = S.plans.map((p) => `<div class="cell"><div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.items)}</div></div><button class="btn btn-text" data-act="plan-use" data-id="${p.id}">引用</button></div>`).join("") + `<button class="btn btn-ghost server-action" data-act="plan-new">新建方案</button>`;
     return frame({ title: "服务设置", back: "/studio-set", body: `<div class="chips">${["业务", "话术", "方案"].map((t) => `<button class="chip${S.serverTab === t ? " on" : ""}" data-act="server-tab" data-k="${t}">${t}</button>`).join("")}</div><div class="card">${body}</div>` });
   }
   function viewPlan() { S.serverTab = "方案"; return viewServer(); }
