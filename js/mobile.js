@@ -2234,7 +2234,7 @@
     if (act === "open-follow-date") {
       const dates = Array.from({ length: 14 }, (_, i) => { const d = i + 1; return "2026-12-" + String(d).padStart(2, "0") + (d === 7 ? "（今天）" : ""); });
       const current = "2026-12-" + String(S.followDay).padStart(2, "0") + (S.followDay === 7 ? "（今天）" : "");
-      openModal("选择日期", picks(dates, current, "pick-follow-date"));
+      openModal("选择日期", `<div class="ios-date-picker">${picks(dates, current, "pick-follow-date")}</div>`);
       return;
     }
     if (act === "pick-follow-date") {
