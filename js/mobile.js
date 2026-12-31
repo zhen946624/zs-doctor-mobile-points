@@ -1003,12 +1003,14 @@
   }
   function pointRows() {
     return [
+      { id: "pt8", name: "邀请好友", time: "2026-12-15 16:20", delta: 30, dir: "获得" },
       { id: "pt1", name: "完成图文问诊", time: "2026-12-14 18:20", delta: 10, dir: "获得" },
       { id: "pt2", name: "开出处方", time: "2026-12-13 11:06", delta: 20, dir: "获得" },
       { id: "pt3", name: "兑换某某商品", time: "2026-12-12 09:40", delta: 20, dir: "使用" },
       { id: "pt4", name: "发布患教文章", time: "2026-12-10 16:12", delta: 15, dir: "获得" },
       { id: "pt5", name: "患者好评", time: "2026-12-08 20:03", delta: 5, dir: "获得" },
-      { id: "pt6", name: "完善擅长", time: "2026-12-06 14:22", delta: 30, dir: "获得" }
+      { id: "pt6", name: "完善擅长", time: "2026-12-06 14:22", delta: 30, dir: "获得" },
+      { id: "pt7", name: "完成图文问诊", time: "2026-11-28 09:10", delta: 10, dir: "获得" }
     ];
   }
   function pointWays() {
