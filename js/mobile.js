@@ -316,6 +316,7 @@
   function overlay() {
     const t = S.toast ? `<div class="app-toast">${esc(S.toast)}</div>` : "";
     if (!S.modal) return t;
+    if (S.modal.kind === "date-wheel") return `${t}<div class="modal-mask date-wheel-mask" data-act="mask"><div class="date-wheel-sheet" data-stop>${S.modal.body}</div></div>`;
     const center = S.modal.kind === "center";
     return `${t}<div class="modal-mask${center ? " center" : ""}" data-act="mask"><div class="${center ? "dialog" : "sheet"}" data-stop><header><span>${esc(S.modal.title)}</span><button class="x" data-act="close">×</button></header><div class="body">${S.modal.body}</div>${S.modal.footer ? `<footer>${S.modal.footer}</footer>` : ""}</div></div>`;
   }
@@ -716,6 +717,19 @@
     const day = "2026-12-" + String(S.followDay).padStart(2, "0") + (S.followDay === 7 ? "（今天）" : "");
     const options = S.patients.map((p) => `<option value="${p.id}" ${p.id === who.id ? "selected" : ""}>${esc(p.name)}</option>`).join("");
     return frame({ title: "添加随访计划", back: "/follow", body: `<div class="card"><button class="cell" data-act="open-follow-date"><span>日期</span><b>${day}</b></button><label class="sub">随访对象</label><select class="control" id="follow-who" style="margin:6px 0 10px">${options}</select><label class="sub">随访内容</label><textarea class="control" id="follow-text" placeholder="例如：询问饭后胀是否减轻" style="min-height:88px">${esc(S.followPlanText || "")}</textarea><div class="kv"><span>系统自动发送随访</span><button class="switch${S.followAuto ? " on" : ""}" data-act="toggle-follow-auto-page" aria-label="系统自动发送随访"></button></div></div>`, foot: `<div class="dock"><button class="btn btn-primary btn-block" data-act="follow-plan-save">添加</button></div>` });
+  }
+  function followDatePickerBody() {
+    const p = S.followPicker || { year: 2026, month: 12, day: S.followDay || 7 };
+    const years = [2024, 2025, 2026, 2027, 2028];
+    const months = Array.from({ length: 12 }, (_, i) => i + 1);
+    const days = Array.from({ length: 31 }, (_, i) => i + 1);
+    const col = (type, values, current, suffix) => `<div class="wheel-col" data-wheel="${type}">${values.map((v) => `<button class="wheel-item${Number(v) === Number(current) ? " on" : ""}" data-act="follow-wheel" data-wheel="${type}" data-v="${v}">${v}<span>${suffix}</span></button>`).join("")}</div>`;
+    return `<div class="ios-wheel-head"><button data-act="follow-date-cancel">取消</button><b>选择日期</b><button data-act="follow-date-confirm">确定</button></div><div class="ios-wheel-grid">${col("year", years, p.year, "年")}${col("month", months, p.month, "月")}${col("day", days, p.day, "日")}</div>`;
+  }
+  function openFollowDatePicker() {
+    S.followPicker = { year: 2026, month: 12, day: S.followDay || 7 };
+    S.modal = { title: "", body: followDatePickerBody(), footer: "", kind: "date-wheel" };
+    render();
   }
   function viewTags() {
     return frame({ title: "标签", back: "/patient", body: `<div class="card"><div class="between"><b>标签</b><button class="btn btn-text" data-act="ask-tag">新建</button></div><div class="row">${S.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>${S.patients.map((p) => `<div class="cell"><b style="width:72px">${esc(p.name)}</b><div class="row">${S.tags.slice(0, 4).map((t) => `<button class="chip${p.tags.includes(t) ? " on" : ""}" data-act="toggle-tag" data-id="${p.id}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`).join("")}</div><div class="card"><div class="between"><b>分组</b><button class="btn btn-text" data-act="ask-group">添加</button></div>${S.groups.map((g) => `<a class="cell" href="#/patient/group/${encodeURIComponent(g)}"><span style="flex:1"><b>${esc(g)}</b></span><span class="sub">${(S.groupMembers[g] || []).length} 人</span></a>`).join("")}</div>` });
@@ -2238,15 +2252,22 @@
     if (act === "follow-day") { S.followDay = Number(raw.dataset.d); render(); return; }
     if (act === "open-follow-plan") { go("/follow/add"); return; }
     if (act === "open-follow-date") {
-      const dates = Array.from({ length: 14 }, (_, i) => { const d = i + 1; return "2026-12-" + String(d).padStart(2, "0") + (d === 7 ? "（今天）" : ""); });
-      const current = "2026-12-" + String(S.followDay).padStart(2, "0") + (S.followDay === 7 ? "（今天）" : "");
-      openModal("选择日期", `<div class="ios-date-picker">${picks(dates, current, "pick-follow-date")}</div>`);
+      openFollowDatePicker();
       return;
     }
-    if (act === "pick-follow-date") {
-      const value = raw.dataset.v || "";
-      const m = value.match(/2026-12-(\d{2})/);
-      if (m) S.followDay = Number(m[1]);
+    if (act === "follow-date-cancel") { S.modal = null; render(); return; }
+    if (act === "follow-wheel") {
+      if (!S.followPicker) S.followPicker = { year: 2026, month: 12, day: 7 };
+      const v = Number(raw.dataset.v);
+      if (raw.dataset.wheel === "year") S.followPicker.year = v;
+      if (raw.dataset.wheel === "month") S.followPicker.month = v;
+      if (raw.dataset.wheel === "day") S.followPicker.day = v;
+      S.modal.body = followDatePickerBody();
+      render();
+      return;
+    }
+    if (act === "follow-date-confirm") {
+      S.followDay = Number((S.followPicker && S.followPicker.day) || 7);
       S.modal = null;
       render();
       return;
