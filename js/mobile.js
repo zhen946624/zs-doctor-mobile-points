@@ -748,7 +748,7 @@
     document.querySelectorAll(".wheel-col").forEach((col) => {
       const selected = col.querySelector(".wheel-item.on");
       if (!selected) return;
-      col.scrollTop = Math.max(0, selected.offsetTop - (col.clientHeight - selected.offsetHeight) / 2);
+      selected.scrollIntoView({ block: "center", inline: "nearest" });
     });
   }
   function viewTags() {
