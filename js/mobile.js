@@ -854,16 +854,9 @@
     return frame({ title: "优惠券", back: S.returnTo.coupon || "/mine", body: `<div class="card"><button class="btn btn-ghost" data-act="coupon-new">新建</button>${S.coupons.map((c) => `<div class="cell"><div style="flex:1"><b>${esc(c.name)}</b><div class="sub">${esc(c.off)} · 剩 ${c.stock}</div></div><button class="btn btn-primary" data-act="coupon-send" data-id="${c.id}">发给患者</button></div>`).join("")}</div>` });
   }
   function viewCases() {
-    const tab = S.caseTab === "folder" ? "folder" : "list";
-    const shown = S.caseSort === "old" ? S.cases.slice().reverse() : S.cases.slice();
-    const tabs = `<div class="utabs">${[["list", "医案"], ["folder", "医案夹"]].map(([k, n]) => `<button class="${tab === k ? "on" : ""}" data-act="case-tab" data-k="${k}">${n}</button>`).join("")}</div>`;
-    const sort = `<div class="between" style="margin:8px 2px"><button class="btn btn-text" data-act="case-sort">${S.caseSort === "old" ? "最早" : "最近更新"}</button></div>`;
-    const list = shown.map((c) => `<a class="cell" href="#/case/${c.id}"><span style="flex:1"><b>${esc(c.name)}</b><span class="sub" style="display:block">${esc(c.patient)} · ${esc(c.symptom)}</span></span></a>`).join("") || `<div class="empty hint">还没有医案</div>`;
-    const folders = {};
-    shown.forEach((c) => { (folders[c.patient] || (folders[c.patient] = [])).push(c); });
-    const folder = Object.keys(folders).map((name) => `<div class="card"><b>${esc(name)}</b>${folders[name].map((c) => `<a class="cell" href="#/case/${c.id}"><span>${esc(c.name)}</span></a>`).join("")}</div>`).join("") || `<div class="empty hint">医案夹是空的</div>`;
-    const form = tab === "list" ? `<a class="btn btn-primary btn-block" href="#/case/new">新建医案</a>` : "";
-    return frame({ title: "医案", back: S.returnTo.case || "/mine", body: `${tabs}${sort}${tab === "folder" ? folder : `<div class="card">${list}</div>${form}`}` });
+    const list = S.cases.map((c) => `<a class="cell" href="#/case/${c.id}"><span style="flex:1"><b>${esc(c.name)}</b><span class="sub" style="display:block">${esc(c.patient)} · ${esc(c.symptom)}</span></span></a>`).join("") || `<div class="empty hint">还没有医案</div>`;
+    const toolbar = `<div class="case-toolbar"><span class="sub">共 ${S.cases.length} 篇医案</span><a class="btn btn-primary" href="#/case/new">新建医案</a></div>`;
+    return frame({ title: "医案", back: S.returnTo.case || "/mine", body: `${toolbar}<div class="card">${list}</div>` });
   }
   function viewCase(id) {
     const c = S.cases.find((x) => x.id === id);
