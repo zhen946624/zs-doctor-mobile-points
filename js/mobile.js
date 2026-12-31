@@ -1980,7 +1980,25 @@
     if (act === "add-patient-open") { openModal("添加患者", `<input class="control" id="np-name" placeholder="姓名" style="margin-bottom:8px"/><input class="control" id="np-phone" placeholder="手机号" style="margin-bottom:8px"/><select class="control" id="np-gender" style="margin-bottom:8px"><option>女</option><option>男</option></select><input class="control" id="np-age" value="30"/>`, `<button class="btn btn-primary btn-block" data-act="add-patient">保存并开方</button>`); return; }
     if (act === "open-paid-fee") { openModal("付费提问", `<p class="sub">免费条数用完后，患者继续提问需要付这笔费用。</p>` + picks(optList("paidFees", ["未设置", "¥5", "¥10", "¥20"]), S.inquirySet.paidFee, "pick-paid-fee")); return; }
     if (act === "pick-paid-fee") { S.inquirySet.paidFee = raw.dataset.v; S.modal = null; render(); return; }
-    if (act === "open-quiet") { openModal("免打扰时间", picks(optList("quiets", ["关闭", "12:00-14:00", "22:00-07:00"]), S.studioSet.quiet, "pick-quiet")); return; }
+    if (act === "open-quiet") {
+      const parts = String(S.studioSet.quiet || "").match(/^(\d{2}:\d{2})-(\d{2}:\d{2})$/) || [];
+      const start = parts[1] || "12:00";
+      const end = parts[2] || "14:00";
+      openModal("免打扰时间", `<p class="sub">设置后，这段时间内不接收消息提醒。</p><div class="between sheet-line"><label for="quiet-start">开始时间</label><input class="control" id="quiet-start" type="time" value="${start}"/></div><div class="between sheet-line"><label for="quiet-end">结束时间</label><input class="control" id="quiet-end" type="time" value="${end}"/></div><p class="note">结束时间需要晚于开始时间。</p>`, `<button class="btn btn-ghost" data-act="close">取消</button><button class="btn btn-primary" data-act="save-quiet">保存</button>`);
+      return;
+    }
+    if (act === "save-quiet") {
+      const start = ((document.getElementById("quiet-start") || {}).value || "").trim();
+      const end = ((document.getElementById("quiet-end") || {}).value || "").trim();
+      const toMinutes = (v) => { const p = v.split(":").map(Number); return p.length === 2 ? p[0] * 60 + p[1] : NaN; };
+      if (!start || !end) { toast("请选择开始和结束时间"); return; }
+      if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end) || toMinutes(end) <= toMinutes(start)) { toast("结束时间需要晚于开始时间"); return; }
+      S.studioSet.quiet = start + "-" + end;
+      S.modal = null;
+      render();
+      toast("免打扰时间已更新");
+      return;
+    }
     if (act === "pick-quiet") { S.studioSet.quiet = raw.dataset.v; S.modal = null; render(); return; }
     if (act === "open-visit-date") { S.visitEdit = id; openModal("就诊时间", picks(["2026-11-20", "2026-12-01", "2026-12-07"], patient(id).visitDate || "2026-12-07", "pick-visit-date")); return; }
     if (act === "pick-visit-date") { patient(S.visitEdit).visitDate = raw.dataset.v; S.modal = null; render(); return; }
