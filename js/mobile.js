@@ -257,6 +257,12 @@
   function openModal(title, body, footer, kind) {
     S.modal = { title, body, footer: footer || "", kind: kind === true || kind === "center" ? "center" : "sheet" };
     render();
+    if (String(body || "").includes("ios-date-picker")) requestAnimationFrame(() => {
+      const box = document.querySelector(".ios-date-picker");
+      const selected = box && box.querySelector(".pick.on");
+      if (!box || !selected) return;
+      box.scrollTop = Math.max(0, selected.offsetTop - (box.clientHeight - selected.offsetHeight) / 2);
+    });
   }
   function picks(list, current, act) {
     return `<div class="picks">${list.map((n) => `<button class="pick${String(n) === String(current) ? " on" : ""}" data-act="${act}" data-v="${esc(String(n))}"><span>${esc(String(n))}</span>${String(n) === String(current) ? "<i>已选</i>" : ""}</button>`).join("")}</div>`;

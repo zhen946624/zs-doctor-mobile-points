@@ -242,6 +242,7 @@ textarea.control { height: auto; min-height: 72px; padding: 8px 12px; }
 .modal-mask.center { align-items: center; justify-content: center; padding: 22px; }
 .sheet, .dialog { background: #fffdf8; max-height: 78%; overflow: auto; }
 .sheet { width: 100%; border-radius: 22px 22px 0 0; padding-bottom: 8px; box-shadow: 0 -12px 40px rgba(58, 46, 38, .12); }
+.sheet:has(.ios-date-picker) { max-height: 92%; }
 .dialog { width: min(320px, 100%); border-radius: 18px; border: 1px solid #ead9c4; box-shadow: 0 24px 50px rgba(58, 46, 38, .22); }
 .sheet header, .dialog header, .sheet footer, .dialog footer { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px; font-weight: 700; }
 .sheet header { justify-content: center; position: relative; padding-top: 22px; font-family: "Songti SC", "STSong", "SimSun", serif; letter-spacing: 1px; }
@@ -337,7 +338,7 @@ textarea.control { height: auto; min-height: 72px; padding: 8px 12px; }
 .pick:last-child { border-bottom: 0; }
 .pick.on { color: #c45c24; font-weight: 700; background: #fff6ec; }
 .pick i { font-style: normal; font-size: 12px; color: #c4a06a; }
-.ios-date-picker { max-height: 52vh; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y proximity; margin: 0 -4px; }
+.ios-date-picker { max-height: calc(92vh - 100px); overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y proximity; margin: 0 -4px; }
 .ios-date-picker .pick { min-height: 48px; padding: 13px 2px; scroll-snap-align: center; }
 .ios-date-picker .pick.on { background: #fff3e8; color: #c45c24; }
 .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
