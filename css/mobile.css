@@ -482,7 +482,7 @@ label.sub { display: block; }
   background: linear-gradient(160deg, #ffe7cf, #fff4df);
   border-radius: 24px; padding: 16px 14px 8px; margin-bottom: 12px;
 }
-.profile .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.profile .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .profile .stats b { color: #2f261f; }
 .profile .studio-head > a.row { flex: 1; width: 100%; min-width: 0; flex-wrap: nowrap; }
 .profile .studio-head > a.row > div { min-width: 0; flex: 1; }
