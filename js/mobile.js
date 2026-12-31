@@ -1777,8 +1777,9 @@
     const id = raw.dataset.id;
     if (act === "nav-back") {
       while (S.trail.length && S.trail[S.trail.length - 1] === S.here) S.trail.pop();
-      const prev = S.trail.length ? S.trail[S.trail.length - 1] : "";
       const fallback = raw.dataset.fallback || "/studio";
+      while (S.trail.length && (S.trail[S.trail.length - 1] === S.here || S.trail[S.trail.length - 1].indexOf(S.here + "/") === 0)) S.trail.pop();
+      const prev = S.trail.length ? S.trail[S.trail.length - 1] : "";
       location.hash = "#" + (prev && prev !== S.here ? prev : fallback);
       return;
     }
