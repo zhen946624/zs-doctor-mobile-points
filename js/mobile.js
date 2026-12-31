@@ -726,7 +726,7 @@
   }
   function followDatePickerBody() {
     const p = S.followPicker || { year: 2026, month: 12, day: S.followDay || 7 };
-    const years = [2024, 2025, 2026, 2027, 2028];
+    const years = Array.from({ length: 21 }, (_, i) => 2016 + i);
     const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const days = Array.from({ length: 31 }, (_, i) => i + 1);
     const col = (type, values, current, suffix) => `<div class="wheel-col" data-wheel="${type}">${values.map((v) => `<button class="wheel-item${Number(v) === Number(current) ? " on" : ""}" data-act="follow-wheel" data-wheel="${type}" data-v="${v}">${v}<span>${suffix}</span></button>`).join("")}</div>`;
