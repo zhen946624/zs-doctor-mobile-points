@@ -741,11 +741,14 @@
     S.followPicker = { year: today.getFullYear(), month: today.getMonth() + 1, day: S.followDay || today.getDate() };
     S.modal = { title: "", body: followDatePickerBody(), footer: "", kind: "date-wheel" };
     render();
-    requestAnimationFrame(() => {
-      document.querySelectorAll(".wheel-col").forEach((col) => {
-        const selected = col.querySelector(".wheel-item.on");
-        if (selected) col.scrollTop = Math.max(0, selected.offsetTop - (col.clientHeight - selected.offsetHeight) / 2);
-      });
+    requestAnimationFrame(centerFollowWheels);
+    setTimeout(centerFollowWheels, 80);
+  }
+  function centerFollowWheels() {
+    document.querySelectorAll(".wheel-col").forEach((col) => {
+      const selected = col.querySelector(".wheel-item.on");
+      if (!selected) return;
+      col.scrollTop = Math.max(0, selected.offsetTop - (col.clientHeight - selected.offsetHeight) / 2);
     });
   }
   function viewTags() {
@@ -2281,6 +2284,7 @@
       if (raw.dataset.wheel === "day") S.followPicker.day = v;
       S.modal.body = followDatePickerBody();
       render();
+      setTimeout(centerFollowWheels, 40);
       return;
     }
     if (act === "follow-date-confirm") {
