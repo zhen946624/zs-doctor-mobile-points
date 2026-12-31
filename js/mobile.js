@@ -160,6 +160,7 @@
     skill: "",
     intro: "",
     wallet: 1860,
+    pointTab: "全部",
     patientQ: "",
     classicQ: "",
     classicType: "全部",
@@ -1000,6 +1001,58 @@
     const add = outside.map((p) => `<button class="chip" data-act="group-add" data-id="${p.id}" data-name="${esc(name)}">${esc(p.name)}</button>`).join("");
     return frame({ title: name, back: "/patient/tags", body: `<div class="card"><b>组内患者</b>${rows}</div><div class="card"><b>加入患者</b><div class="chips">${add || `<span class="sub">患者都在这个组里了</span>`}</div></div><button class="btn btn-danger btn-block" data-act="group-del-ask" data-name="${esc(name)}">删除分组</button>` });
   }
+  function pointRows() {
+    return [
+      { id: "pt1", name: "完成图文问诊", time: "2026-12-14 18:20", delta: 10, dir: "获得" },
+      { id: "pt2", name: "开出处方", time: "2026-12-13 11:06", delta: 20, dir: "获得" },
+      { id: "pt3", name: "兑换某某商品", time: "2026-12-12 09:40", delta: 20, dir: "使用" },
+      { id: "pt4", name: "发布患教文章", time: "2026-12-10 16:12", delta: 15, dir: "获得" },
+      { id: "pt5", name: "患者好评", time: "2026-12-08 20:03", delta: 5, dir: "获得" },
+      { id: "pt6", name: "完善擅长", time: "2026-12-06 14:22", delta: 30, dir: "获得" }
+    ];
+  }
+  function pointWays() {
+    return [
+      { id: "consult", name: "完成问诊", point: 10, rule: "每完成一次图文、电话或视频问诊，记 10 积分。", href: "/consult", go: "去咨询" },
+      { id: "rx", name: "开出处方", point: 20, rule: "处方发送成功后记 20 积分。", href: "/rx", go: "去开方" },
+      { id: "article", name: "发布患教文章", point: 15, rule: "患教文章保存成功后记 15 积分。", href: "/article", go: "去写文章" },
+      { id: "follow", name: "发起随访", point: 8, rule: "随访发出后记 8 积分。", href: "/follow", go: "去随访" },
+      { id: "cert", name: "完善证照", point: 50, rule: "证照提交审核后发放一次，不重复记。", href: "/certs", go: "去完善" },
+      { id: "praise", name: "患者好评", point: 5, rule: "问诊结束后，患者给出好评时记 5 积分。", href: "", go: "" }
+    ];
+  }
+  function pointSum() {
+    const rows = pointRows();
+    const earned = rows.filter((r) => r.dir === "获得").reduce((sum, r) => sum + r.delta, 0);
+    const used = rows.filter((r) => r.dir === "使用").reduce((sum, r) => sum + r.delta, 0);
+    const month = rows.filter((r) => r.dir === "获得" && String(r.time).indexOf("2026-12") === 0).reduce((sum, r) => sum + r.delta, 0);
+    return { earned, used, month, balance: earned - used };
+  }
+  function pointSign(row) {
+    const sign = row.dir === "使用" ? "-" : "+";
+    return `<b class="${row.dir === "使用" ? "point-minus" : "point-plus"}">${sign}${row.delta}</b>`;
+  }
+  function viewPoints() {
+    const n = pointSum();
+    return frame({ title: "我的积分", back: "/mine", body: `<div class="card"><div class="point-sum"><div><b>${n.balance}</b><span>当前积分</span></div><div><b>${n.earned}</b><span>累计获得</span></div><div><b>${n.used}</b><span>已使用</span></div><div><b>${n.month}</b><span>本月获得</span></div></div><p class="note">积分不能提现，和绩效、钱包分开记。</p></div><div class="card"><div class="menu"><a href="#/points/log">积分明细<span>›</span></a><a href="#/points/earn">获取积分的途径<span>›</span></a></div></div>` });
+  }
+  function viewPointLog() {
+    const tab = S.pointTab === "获得" || S.pointTab === "使用" ? S.pointTab : "全部";
+    const rows = pointRows().filter((r) => tab === "全部" || r.dir === tab);
+    const chips = ["全部", "获得", "使用"].map((t) => `<button class="chip${tab === t ? " on" : ""}" data-act="point-tab" data-k="${t}">${t}</button>`).join("");
+    const list = rows.map((r) => `<div class="kv"><span>${esc(r.name)}<span class="sub" style="display:block">${esc(r.time)}</span></span>${pointSign(r)}</div>`).join("") || `<div class="empty hint">这一类还没有记录</div>`;
+    return frame({ title: "积分明细", back: "/points", body: `<div class="chips">${chips}</div><div class="card">${list}</div>` });
+  }
+  function viewPointEarn() {
+    const rows = pointWays().map((w) => `<button data-act="point-way" data-id="${w.id}">${esc(w.name)}<span class="point-plus">+${w.point}</span></button>`).join("");
+    return frame({ title: "获取积分的途径", back: "/points", body: `<p class="note">做完对应的事之后计入。这里只展示规则，不会真实发放。</p><div class="card"><div class="menu">${rows}</div></div>` });
+  }
+  function openPointWay(id) {
+    const w = pointWays().find((x) => x.id === id);
+    if (!w) return;
+    const goBtn = w.href ? `<button class="btn btn-primary btn-block" data-act="point-go" data-href="${esc(w.href)}">${esc(w.go)}</button>` : `<button class="btn btn-primary btn-block" data-act="close">知道了</button>`;
+    openModal(w.name, `<p class="sub">完成后 +${w.point} 积分。</p><p>${esc(w.rule)}</p>`, goBtn);
+  }
   function viewIncome() {
     const n = D.ranges["月"];
     return frame({ title: "我的绩效", back: "/mine", body: `<div class="card"><div class="stats cols3"><div><b>¥${Math.round(n.income * 0.35)}</b><span>问诊</span></div><div><b>¥${Math.round(n.income * 0.25)}</b><span>诊金</span></div><a href="#/wallet"><b>¥${S.wallet}</b><span>可提现</span></a></div><button class="btn btn-primary btn-block" data-act="withdraw">提现 ¥100</button>${S.bills.map((b) => `<div class="kv"><span>${esc(b.name)}</span><b>${b.dir === "收入" ? "+" : "-"}${b.amount}</b></div>`).join("")}</div>` });
@@ -1363,6 +1416,9 @@
     else if (r.name === "order" && id === "for") { if (S.orderFor !== r.rest[1]) { S.orderFor = r.rest[1]; S.orderTab = "全部"; } html = viewOrders(r.rest[1]); }
     else if (r.name === "order" && id) html = viewOrderDetail(id);
     else if (r.name === "order") { S.orderFor = ""; html = viewOrders(); }
+    else if (r.name === "points" && id === "log") html = viewPointLog();
+    else if (r.name === "points" && id === "earn") html = viewPointEarn();
+    else if (r.name === "points") html = viewPoints();
     else if (r.name === "income") html = viewIncome();
     else if (r.name === "wallet") html = viewWallet();
     else if (r.name === "pharmacist") html = viewPharmacist();
@@ -1411,6 +1467,7 @@
     if (r.name === "classic") return "classic-detail";
     if (r.name === "stat") return "stat-" + (id || "patient");
     if (r.name === "rx") return id ? (id === "detail" ? "rx-detail" : "rx-" + id) : "rx";
+    if (r.name === "points") return id === "log" ? "points-log" : (id === "earn" ? "points-earn" : "points");
     if (r.name === "patient") {
       if (!id) return "patient";
       if (id === "diff" || id === "diff-edit" || id === "add" || id === "book" || id === "edit" || id === "tags" || id === "group") return "patient-" + id;
@@ -2250,6 +2307,9 @@
     if (act === "agent-try") { S.cloneBack = "/classic"; S.classicTab = "digit"; go("/clone"); return; }
     if (act === "classic-rx") { S.rx.note = "参考方剂：" + raw.dataset.name + "。剂量由医师酌定。"; toast("已写入医嘱"); go("/rx/online"); return; }
     if (act === "otab") { S.orderTab = raw.dataset.k; render(); return; }
+    if (act === "point-tab") { S.pointTab = raw.dataset.k || "全部"; render(); return; }
+    if (act === "point-way") { openPointWay(id); return; }
+    if (act === "point-go") { const href = raw.dataset.href || ""; S.modal = null; if (href) go(href); else render(); return; }
     if (act === "withdraw") { if (S.wallet < 100) { toast("不足 100"); return; } openModal("提现", `<p>将向${esc(S.bank.bank)}尾号 ${esc(String(S.bank.no).replace(/\s/g, "").slice(-4))} 提现 ¥100。到账时间以银行为准，原型不会真实打款。</p>`, `<button class="btn btn-ghost" data-act="close">取消</button><button class="btn btn-primary" data-act="withdraw-yes">确认提现</button>`, "center"); return; }
     if (act === "save-paycode") { const amount = ((document.getElementById("pay-amount") || {}).value || "").trim(); const note = ((document.getElementById("pay-note") || {}).value || "").trim(); if (amount && !/^\d+(\.\d{1,2})?$/.test(amount)) { toast("金额请填数字"); return; } S.paycode.amount = amount; S.paycode.note = note; toast("收款说明已保存"); return; }
     if (act === "save-bank") { const name = ((document.getElementById("bank-name") || {}).value || "").trim(); const bank = ((document.getElementById("bank-bank") || {}).value || "").trim(); const no = ((document.getElementById("bank-no") || {}).value || "").replace(/\s/g, ""); if (!name || !bank) { toast("请填写开户名和银行"); return; } if (!/^\d{16,19}$/.test(no)) { toast("请填写 16 到 19 位卡号"); return; } S.bank = { name, bank, no }; S.bankReview = true; shareSnapshot(); toast("收款卡已提交审核"); go("/bank"); return; }
