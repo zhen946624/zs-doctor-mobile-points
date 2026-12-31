@@ -237,6 +237,8 @@ textarea.control { height: auto; min-height: 72px; padding: 8px 12px; }
 .point-sum span { color: var(--sub); font-size: 12px; white-space: nowrap; }
 .rx-total-line > b:last-child { margin-left: auto; color: #d65a3a; font-size: 18px; }
 .phone .card .rx-total-line > b:last-child { margin-left: auto; color: #d65a3a; font-size: 18px; }
+.phone .card .rx-total-line > b:first-child { flex: none; }
+.phone .card .rx-total-line > b:last-child { flex: none; }
 .empty { text-align: center; color: var(--sub); padding: 48px 16px; }
 .empty.hint { font-size: 13px; font-weight: 400; color: #c4b6a8; }
 .login-card { padding: 28px 8px 12px; text-align: center; }
